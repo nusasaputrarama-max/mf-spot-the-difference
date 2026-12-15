@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twin Lanterns — Spot the Difference</title>
+<link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand">
+      <div class="lantern" aria-hidden="true"><span></span></div>
+      <div>
+        <h1>Twin Lanterns</h1>
+        <p>Spot the difference &middot; four hand-drawn scenes</p>
+      </div>
+    </div>
+    <div class="stats" aria-label="Game status">
+      <div class="stat"><label>Found</label><strong id="foundCount">0 / 7</strong></div>
+      <div class="stat remain"><label>Remaining</label><strong id="remainCount">7</strong></div>
+      <div class="stat"><label>Time</label><strong id="timer">3:00</strong></div>
+      <div class="stat"><label>Score</label><strong id="score">0</strong></div>
+      <div class="stat"><label>Combo</label><strong id="combo">&times;1</strong></div>
+    </div>
+    <div class="actions">
+      <button id="hintBtn" type="button">Hint <span id="hintsLeft">3</span></button>
+      <button id="pauseBtn" type="button">Pause</button>
+      <button id="soundBtn" type="button" aria-pressed="true">Sound on</button>
+      <button id="restartBtn" type="button">Restart</button>
+    </div>
+  </header>
+
+  <nav id="levels" aria-label="Choose a scene"></nav>
+
+  <main id="stage">
+    <section class="panelWrap">
+      <div class="panelTag">Original</div>
+      <div class="panel" id="panelA" tabindex="0" role="application" aria-label="Original picture. Click a difference, or move the crosshair with arrow keys and press Enter."></div>
+    </section>
+    <div id="divider" aria-hidden="true"><span>&#8646;</span></div>
+    <section class="panelWrap">
+      <div class="panelTag alt">Twin</div>
+      <div class="panel" id="panelB" tabindex="0" role="application" aria-label="Twin picture. Click a difference, or move the crosshair with arrow keys and press Enter."></div>
+    </section>
+
+    <div id="overlay" hidden>
+      <div class="card">
+        <p class="eyebrow" id="overlayEyebrow">Scene complete</p>
+        <h2 id="overlayTitle">Every difference found</h2>
+        <p id="overlayText"></p>
+        <div class="cardStats" id="overlayStats"></div>
+        <div class="cardBtns">
+          <button id="overlayPrimary" type="button">Next scene</button>
+          <button id="overlaySecondary" type="button">Play again</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer id="bottombar">
+    <div id="dots" aria-label="Differences progress"></div>
+    <p id="message" role="status" aria-live="polite">Click either picture where they differ. Wrong clicks cost 5 seconds.</p>
+    <p class="keys">Keys: arrows + Enter to guess &middot; H hint &middot; P pause &middot; 1&ndash;4 scene</p>
+  </footer>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
